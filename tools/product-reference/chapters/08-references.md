@@ -15,3 +15,6 @@
 | Host DDP library | [DevLabDDP](https://github.com/UNIT-Electronics-MX/unit_devlab_ddp_library) |
 | Firmware repository listed by the product project | [HX0805 controller firmware](https://github.com/UNIT-Electronics-Labs/unit_firmware_i2c_hx0805_py32) |
 | HX-0805-C2 component specification | Shenzhen Hanxia Electronic Co., Ltd., revision A9, August 8, 2024, pp. 1–2 (switch behavior and component test conditions) |
+| PY32F003L24D6 component reference | [Puya part page and datasheet](https://www.puyasemi.com/gongye/3581.html) |
+| Arduino transport library | [DevLab_Interface](https://github.com/UNIT-Electronics-MX/unit_devlab_interface_library) |
+| Base firmware reviewed for Chapter 2 | [`ff2ec73`](https://github.com/UNIT-Electronics-Labs/unit_firmware_i2c_hx0805_py32/tree/ff2ec7380905b3261da916152745f0029f4dde9b) |

@@ -37,7 +37,7 @@ void setup() {
 void loop() {}
 ```
 
-Open the serial monitor at 115200 baud and reset the host if needed. A successful result includes `addr=0x25`, `id=0x0105`, and `match=yes`. The sketch checks the interface and identity. Use the module firmware documentation for its vibration read command.
+Open the serial monitor at 115200 baud and reset the host if needed. A successful result includes `addr=0x25`, `id=0x0105`, and `match=yes`. The sketch checks the interface and identity. With the reviewed 2.0 firmware, use DDP selector `0x81` for activity and `0x80` for the diagnostic ADC value. Verify the installed firmware version before decoding either response.
 
 ### **5.3 Direct Signal Bring-Up** {.page-break}
 

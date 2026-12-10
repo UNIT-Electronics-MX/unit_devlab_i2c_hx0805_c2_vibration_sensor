@@ -50,7 +50,15 @@ Opening the `I2C` link opens the route from the sensor to PA2. The link is separ
 | DDP device ID | `0x0105` |
 | Arduino DDP device constant | `DevLabDDP::DEVICE_HX0805` |
 
-A bus scan checks for an acknowledgment. The Arduino example in Section 5 reads the device identity. The component specification describes edge detection, counting, and timed qualification as possible MCU processing methods. The installed UE0144 firmware determines how PA2 is configured and which measurement command and response are available.
+A bus scan checks for an acknowledgment. The Arduino example in Section 5 reads the identity. In the reviewed 2.0 base firmware, PA2 is configured as ADC_IN2. The controller samples every 5 ms, qualifies open and closed levels with hysteresis, and reports activity from the transition count in a time window.
+
+| Selector | Length | Meaning |
+|---|---:|---|
+| `0x60` or `0x80` | 2 bytes | Raw 12-bit ADC diagnostic value, little-endian |
+| `0x81` | 2 bytes | Byte 0 contains activity, contact state and overflow in bits 0–2. Byte 1 is the transition count from the last completed window. |
+| `0x82` / `0x85` | 4 bytes each | Read configured ADC thresholds / activity timing. |
+
+A read of `0x81` does not clear the measurement. Use that status for application activity and the raw ADC response for setup and diagnosis. Chapter 8 identifies the reviewed source revision.
 
 ### **3.5 Indicators**
 
