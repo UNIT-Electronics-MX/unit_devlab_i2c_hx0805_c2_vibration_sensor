@@ -2,7 +2,7 @@
 
 ### **9.1 UE0144 Schematic**
 
-![UE0144 Rev 1.0 schematic showing the controller, sensor conditioning network, I2C connector positions, and service pads.](../assets/board-schematic.png){width=6.5in}
+![UE0144 Rev 1.0 schematic showing the controller, sensor conditioning network, I2C connector positions, and service pads.](../assets/board-schematic.png){width=6.2in}
 
 See Section 8 for the original schematic PDF.
 

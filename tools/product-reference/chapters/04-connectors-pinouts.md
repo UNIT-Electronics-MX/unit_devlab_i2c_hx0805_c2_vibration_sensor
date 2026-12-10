@@ -2,7 +2,7 @@
 
 ### **4.1 Released Pinout**
 
-![UE0144 V2.0.0 English pinout showing the primary and optional connectors, J2 contacts, and solder links.](../assets/board-pinout.png){width=5.6in}
+![UE0144 V2.0.0 English pinout showing the primary and optional connectors, J2 contacts, and solder links.](../assets/board-pinout.png){width=5.4in}
 
 ### **4.2 I2C and Signal Connections** {.page-break}
 

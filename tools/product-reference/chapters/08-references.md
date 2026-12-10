@@ -14,3 +14,4 @@
 | I2C diagnostics | [Arduino and MicroPython scanner examples](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_hx0805_c2_vibration_sensor/tree/main/software/examples/i2c) |
 | Host DDP library | [DevLabDDP](https://github.com/UNIT-Electronics-MX/unit_devlab_ddp_library) |
 | Firmware repository listed by the product project | [HX0805 controller firmware](https://github.com/UNIT-Electronics-Labs/unit_firmware_i2c_hx0805_py32) |
+| HX-0805-C2 component specification | Shenzhen Hanxia Electronic Co., Ltd., revision A9, August 8, 2024, pp. 1–2 (switch behavior and component test conditions) |
