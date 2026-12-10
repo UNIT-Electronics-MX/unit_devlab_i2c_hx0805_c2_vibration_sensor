@@ -1,8 +1,10 @@
 ## **9 Appendix**
 
-### **9.1 Schematic Status** {.section-page}
+### **9.1 UE0144 Schematic**
 
-The [UE0144 Rev 1.0.0 schematic](../../../hardware/unit_sch_v_1_0_0_ue0144_x0805_vibration_sensor.pdf) is included from the selected source package. Check the revision against the physical board before using it for wiring or manufacturing.
+![UE0144 Rev 1.0 schematic showing the controller, sensor conditioning network, I2C connector positions, and service pads.](../assets/board-schematic.png){width=6.5in}
+
+See Section 8 for the original schematic PDF.
 
 ### **9.2 Document Control**
 
@@ -10,8 +12,6 @@ The [UE0144 Rev 1.0.0 schematic](../../../hardware/unit_sch_v_1_0_0_ue0144_x0805
 |---|---|
 | Product | DevLab I2C HX0805-C2 Vibration Sensor |
 | MPN | UE0144 |
-| Source | UNIT Electronics selected product source package |
-
-### **9.3 Data Requiring Confirmation**
-
-Electrical limits, I2C commands, and mechanical tolerances must be verified against product-specific released documentation.
+| Product Reference version | 1.1.0 |
+| Drawing sources | UE0144 Rev 1.0 schematic and V2.0.0 pinout and mechanical drawings |
+| Host software | DevLabDDP Arduino library |

@@ -1,6 +1,6 @@
 # DevLab I2C HX0805-C2 Vibration Sensor
 
-The DevLab I2C HX0805-C2 Vibration Sensor is an I2C vibration sensing module in the UNIT Electronics DevLab family.
+The DevLab I2C HX0805-C2 Vibration Sensor (UE0144) exposes a conditioned vibration signal at J2 and provides a DevLab Device Protocol (DDP) interface over I2C.
 
 <div align="center">
   <img src="hardware/resources/unit_top_v_1_0_0_ue0144_x0805_vibration_sensor.png" width="450px" alt="DevLab I2C HX0805-C2 Vibration Sensor top view">
@@ -11,10 +11,9 @@ The DevLab I2C HX0805-C2 Vibration Sensor is an I2C vibration sensing module in 
 
 ### Quick Setup
 
-[<img src="https://img.shields.io/badge/Product%20Wiki-blue?style=for-the-badge" alt="Product Wiki">]()
+[<img src="https://img.shields.io/badge/Hardware%20Guide-blue?style=for-the-badge" alt="Hardware Guide">](hardware/README.md)
 [<img src="https://img.shields.io/badge/Datasheet-green?style=for-the-badge" alt="Datasheet">](docs/hardware/unit_product_reference_v_1_1_0_ue0144_devlab_i2c_hx0805_c2_vibration_sensor.pdf)
-[<img src="https://img.shields.io/badge/Buy%20Now-orange?style=for-the-badge" alt="Buy Now">]()
-[<img src="https://img.shields.io/badge/Getting%20Started-purple?style=for-the-badge" alt="Getting Started">]()
+[<img src="https://img.shields.io/badge/Getting%20Started-purple?style=for-the-badge" alt="Getting Started">](tools/product-reference/chapters/05-board-operation.md)
 
 </div>
 
@@ -24,8 +23,8 @@ The DevLab I2C HX0805-C2 Vibration Sensor is an I2C vibration sensing module in 
 |---|---|
 | Product | DevLab I2C HX0805-C2 Vibration Sensor |
 | MPN | UE0144 |
-| Interface | I2C |
-| Available visuals | Product-specific top and bottom board views |
+| Interfaces | I2C with DDP and direct conditioned signal at J2 |
+| Output filter | Additional capacitance enabled by the `SNS` link |
 | Factory I2C Address | `0x25` (7-bit) |
 | DDP Device ID | `0x0105` |
 
@@ -45,7 +44,7 @@ The DevLab I2C HX0805-C2 Vibration Sensor is an I2C vibration sensing module in 
 
 The latest schematic is revision 1.0.0; confirm it matches the physical board. Check the product-specific pinout or schematic for wiring and electrical limits.
 
-The Arduino support-library link has not been confirmed for this module.
+Use [DevLabDDP](https://github.com/UNIT-Electronics-MX/unit_devlab_ddp_library) to verify device identity from Arduino. The [board operation chapter](tools/product-reference/chapters/05-board-operation.md) includes the identification sketch and the direct-signal bench procedure.
 
 ## 📝 License
 

@@ -1,11 +1,16 @@
 ## **2 Ratings**
 
-The selected UE0144 source package does not establish a complete set of electrical ratings in this reference. Do not use values from another DevLab module as substitutes.
+### **2.1 Power and Signal Conditioning**
 
-### **2.1 Electrical Limits** {.section-page}
+| Circuit | Rev 1.0 schematic implementation |
+|---|---|
+| Supply | Common `VCC` and `GND` on the controller, J2, and I2C connectors |
+| I2C pull-ups | 10 kΩ to `VCC` on SDA and SCL (R2 and R3) |
+| Sensor network | R6 pulls `SIGNAL` toward `VCC`. R7 connects the node to U2. Both resistors are 4.7 kΩ. |
+| Conditioning capacitors | C1 is 100 nF. Closing the link marked `SNS` adds C3 (1 µF) across the same two nets. |
 
-Supply range, I/O voltage limits, and current consumption require confirmation from the product-specific schematic and component data before integration.
+### **2.2 Interface and Module Limits**
 
-### **2.2 Interface Characteristics**
+Use a common ground and verify that the host inputs tolerate the board supply and pull-up levels. Include the pull-ups on every connected board when checking the shared bus. If more than one connector provides power, verify that the sources can share the same rail.
 
-Confirm the I2C address, bus speed, pull-up arrangement, and connector orientation with the released UE0144 pinout or firmware documentation. An I2C scan only identifies responding addresses; it does not verify the device protocol.
+The released files do not specify a module-level supply range, current consumption, maximum I/O voltage, vibration threshold, or frequency response. The capacitor and resistor values describe the circuit implementation. The response at `SIG` also depends on the physical mounting and the `SNS` link.

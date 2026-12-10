@@ -1,18 +1,16 @@
 ## **6 Mechanical Information**
 
-The supplied board views identify the component and underside layouts of the UE0144 HX0805-C2 Vibration Sensor.
-Use the labeled drawings for fit checks; do not infer dimensions by scaling a render.
+### **6.1 Board Dimensions**
 
-### **6.1 Top View** {.section-page}
+| Feature | Nominal value |
+|---|---|
+| PCB outline | 27 × 10 mm |
+| Mounting hole | Ø3.1 mm |
+| Hole center | 10.8 mm from the J1 end and 5 mm from the long edge |
+| J2 contact pitch | 2.54 mm |
 
-![UE0144 HX0805-C2 Vibration Sensor top view.](../../../hardware/resources/unit_top_v_1_0_0_ue0144_x0805_vibration_sensor.png){width=5.4in}
+![UE0144 V2.0.0 dimension drawing showing the outline, mounting hole, and direct-contact pitch.](../assets/board-dimensions.png){width=6.4in}
 
-### **6.2 Bottom View** {.section-page}
+### **6.2 Mounting and Cable Clearances**
 
-![UE0144 HX0805-C2 Vibration Sensor bottom view.](../../../hardware/resources/unit_btm_v_1_0_0_ue0144_x0805_vibration_sensor.png){width=5.4in}
-
-### **6.3 Dimensional Data** {.section-page}
-
-A controlled dimensioned drawing is not available in the selected source package.
-Verify the board outline, mounting pattern, component heights, and connector
-clearances before designing an enclosure or carrier.
+Rigid attachment couples the assembly's motion to the sensor. Document how the board is mounted when comparing measurements across fixtures. Allow space for J1 cable insertion and for optional connectors on the underside. Use the CAD models for enclosure layout and verify component heights and tolerances on the assembled board.

@@ -1,17 +1,26 @@
 ## **1 The Board**
 
-### **1.1 Board Identification** {.section-page}
+### **1.1 Board Identification**
 
 | Item | Identification |
 |---|---|
 | Product | DevLab I2C HX0805-C2 Vibration Sensor |
-| Manufacturer Part Number (MPN) | UE0144 |
-| Function | Vibration sensing |
+| MPN | UE0144 |
+| Controller, IC1 | PY32F003L24D6TR |
+| Sensing element, U2 | HX0805-C2 |
+| Schematic | Rev 1.0, file revision 1.0.0 |
+| Pinout and mechanical drawings | V2.0.0 |
 
-### **1.2 Board Views** {.section-page}
+### **1.2 Bench Equipment**
 
-The following views come from the selected UE0144 source package. They show component placement and board orientation; use a dimensioned drawing for mechanical tolerances.
+Use a compatible I2C host and four-pin Qwiic cable for bus setup, a multimeter for supply and continuity checks, and a high-impedance oscilloscope probe for observing short pulses on `SIG`.
 
-![DevLab I2C HX0805-C2 Vibration Sensor top view.](../../../hardware/resources/unit_top_v_1_0_0_ue0144_x0805_vibration_sensor.png){width=4.5in}
+### **1.3 Board Topology** {.page-break}
 
-![DevLab I2C HX0805-C2 Vibration Sensor bottom view.](../../../hardware/resources/unit_btm_v_1_0_0_ue0144_x0805_vibration_sensor.png){width=4.5in}
+![UE0144 topology showing the controller, connector positions, mounting hole, and service pads.](../assets/board-topology.png){width=6.5in}
+
+### **1.4 Board Views** {.page-break}
+
+![UE0144 top view showing the sensor and primary I2C connector.](../assets/board-top.png){width=4.5in}
+
+![UE0144 bottom view showing the optional I2C connector positions.](../assets/board-bottom.png){width=4.5in}

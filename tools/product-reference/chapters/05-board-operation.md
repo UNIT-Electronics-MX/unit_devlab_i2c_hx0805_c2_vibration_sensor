@@ -1,9 +1,56 @@
 ## **5 Board Operation**
 
-### **5.1 Before Connecting** {.section-page}
+### **5.1 I2C Setup**
 
-Check the product-specific UE0144 pinout or schematic for power, ground, SDA, and SCL. The board views alone do not establish voltage limits or connector numbering.
+1. With power off, connect the host and J1 through a compatible four-pin Qwiic cable.
+2. Verify the VCC and logic levels using Section 2. Match `GND`, `VCC`, `SDA`, and `SCL` using the connection diagram in Section 4.
+3. Check that the link marked `I2C` is closed for vibration sensing by the controller.
+4. Apply power and run the local Arduino or MicroPython I2C scanner. A factory-configured module normally responds at `0x25`.
 
-### **5.2 I2C Bus Check**
+### **5.2 Arduino DDP Identification** {.page-break}
 
-After confirming the wiring and supply limits, use the generic Arduino or MicroPython I2C scanner in `software/examples/i2c/`. Set the host SDA and SCL pins for your controller. A responding address confirms only that a device acknowledged on the bus; it does not identify the module or validate its measurement protocol.
+Install [DevLabDDP](https://github.com/UNIT-Electronics-MX/unit_devlab_ddp_library) and select the board and serial port. This sketch assumes the host is wired to the selected board's default `Wire` pins. For alternate pins, configure the board's I2C interface before running the identity check.
+
+```{.cpp .compact-code}
+#include <Arduino.h>
+#include <Wire.h>
+#include <DevLabDDP.h>
+
+constexpr uint8_t sensorAddress = 0x25;
+DevLabDDP::Master sensor(Wire, DevLabDDP::DEVICE_HX0805);
+
+void setup() {
+  Serial.begin(115200);
+  delay(500);
+  Wire.begin();
+  Wire.setClock(100000UL);
+
+  DevLabDDP::DeviceInfo info;
+  if (!sensor.matchesExpectedDevice(sensorAddress, &info)) {
+    Serial.println("UE0144 DDP identification failed");
+    return;
+  }
+  DevLabDDP::printDeviceInfo(
+      Serial, sensorAddress, info, DevLabDDP::DEVICE_HX0805);
+}
+
+void loop() {}
+```
+
+Open the serial monitor at 115200 baud and reset the host if needed. A successful result includes `addr=0x25`, `id=0x0105`, and `match=yes`. The sketch checks the interface and identity. Use the module firmware documentation for its vibration read command.
+
+### **5.3 Direct Signal Bring-Up** {.page-break}
+
+1. Mount the board on the assembly under test. Keep the board orientation, fixture, and mounting pressure fixed when comparing results.
+2. Connect a high-impedance oscilloscope probe to J2 `SIG` and its reference to J2 GND. Set the input range for the expected supply rail before applying power.
+3. Record the resting signal, then apply a repeatable tap to the fixture and inspect the waveform.
+4. Record the `SNS` link setting. If changing it for comparison, remove power first and repeat the same stimulus after the change.
+
+### **5.4 Troubleshooting**
+
+| Symptom | Check |
+|---|---|
+| No I2C response | Check power, ground, cable orientation, host pins, and the scanner results. |
+| Address responds but identification fails | Check for an address conflict and confirm the installed firmware reports device ID `0x0105`. |
+| Signal visible at J2 but missing at the controller | Check continuity through the `I2C` signal link to PA2 with power removed. |
+| Waveform varies between tests | Check mounting, the stimulus location, probe grounding, and the `SNS` position. |
