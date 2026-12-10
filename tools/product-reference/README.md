@@ -17,3 +17,7 @@ The bundled previews in `assets/` come from the UE0144 hardware drawings and boa
 ## Figure sizes
 
 Use these widths in chapter image attributes: board views up to 4.25 in, technical drawings 6.2 in, pinouts 5.4 in, block and protocol diagrams 6 in, connection guides 5.8 in, and software screenshots 2.6 in. Limit portrait board views to about 2.6 in high and preserve the original aspect ratio.
+
+## Chapter pagination
+
+Let subsections flow across pages. Reserve explicit page breaks for chapters or full-page figures that need a separate layout.

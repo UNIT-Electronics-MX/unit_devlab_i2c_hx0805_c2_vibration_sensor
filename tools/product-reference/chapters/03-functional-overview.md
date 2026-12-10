@@ -33,7 +33,7 @@ R6 pulls `SIGNAL` toward `VCC` when the contact is open. When the contact closes
 
 For repeatable comparisons, keep the fixture, board orientation, stimulus, probe, and `SNS` setting the same. The manufacturer describes the element as a motion-triggered switch. An observed pulse count depends on the test conditions and requires calibration before it can be related to a physical vibration quantity. See the HX-0805-C2 component specification, revision A9, pp. 1–2.
 
-### **3.3 Direct and I2C Readout** {.page-break}
+### **3.3 Direct and I2C Readout**
 
 | Readout | Setup | Available observation |
 |---|---|---|
@@ -56,7 +56,7 @@ A bus scan checks for an acknowledgment. The Arduino example in Section 5 reads 
 
 The red `PWR1` LED is tied to the supply. The orange `USR_LED` is connected to IC1 PB5. Its behavior depends on the installed firmware.
 
-### **3.6 Vibration Signal Integration** {.page-break}
+### **3.6 Vibration Signal Integration**
 
 Vibration moves the rolling contact inside U2. The schematic routes its electrical response through a resistor and capacitor network to J2 and to the controller input. Keep mechanical stimulus, raw waveform, and software interpretation separate when validating the system.
 
@@ -69,7 +69,7 @@ Vibration moves the rolling contact inside U2. The schematic routes its electric
 
 The component specification describes a rolling-ball switch. Its response is a sequence of contact changes, and the released module material does not define an acceleration scale.
 
-#### **3.6.1 Open and Closed Contact Circuit** {.page-break}
+#### **3.6.1 Open and Closed Contact Circuit**
 
 R6 pulls SIGNAL toward VCC. When U2 closes, R7 provides a path toward GND. The drawing shows both resistors at 4.7 kΩ, so a closed contact introduces a divider rather than a hard short of SIGNAL to ground.
 
@@ -81,7 +81,7 @@ R6 pulls SIGNAL toward VCC. When U2 closes, R7 provides a path toward GND. The d
 
 These are DC circuit expectations, not module I/O specifications. Compare both levels under the actual supply and load before using an external GPIO threshold or ADC.
 
-#### **3.6.2 SNS Filter Selection** {.page-break}
+#### **3.6.2 SNS Filter Selection**
 
 C1 (100 nF) is always connected between SIGNAL and VCC. Closing SNS adds C3 (1 µF) between the same nodes. Allow the signal to settle after power-up before comparing pulse shapes.
 
@@ -93,7 +93,7 @@ C1 (100 nF) is always connected between SIGNAL and VCC. Closing SNS adds C3 (1 �
 
 Record pulse amplitude and duration on the same scope settings for both captures. The contact transitions are mechanical, so use a repeatable stimulus and compare multiple trials.
 
-#### **3.6.3 The I2C Link and the PA2 Route** {.page-break}
+#### **3.6.3 The I2C Link and the PA2 Route**
 
 The link marked I2C connects the conditioned node to PA2. It is separate from the connector bus lines and does not select an address. Check the path from SIGNAL to PA2 when a valid I2C device reports no response to movement.
 
@@ -105,7 +105,9 @@ The link marked I2C connects the conditioned node to PA2. It is separate from th
 
 An address acknowledgment can occur in either link position. For a controller-side measurement test, confirm the link is closed and record the installed firmware release.
 
-#### **3.6.4 Mounting and Orientation** {.page-break}
+### **3.7 Mechanical Setup and Waveform Capture**
+
+#### **3.7.1 Mounting and Orientation**
 
 The contact can rest in either state. Board orientation, fastening method, and fixture material all affect how movement reaches the element. Treat mechanical setup as part of the test configuration.
 
@@ -118,7 +120,7 @@ The contact can rest in either state. Board orientation, fastening method, and f
 
 To compare orientations, change one orientation at a time while keeping the other factors stable. A different resting SIG voltage alone does not identify a failed sensor.
 
-#### **3.6.5 Observing the Raw Waveform** {.page-break}
+#### **3.7.2 Observing the Raw Waveform**
 
 Attach a high-impedance probe to J2 SIG and reference it to J2 GND. Check the supply at the same connector and select an input range suitable for the board rail.
 
@@ -131,7 +133,9 @@ Attach a high-impedance probe to J2 SIG and reference it to J2 GND. Check the su
 
 Keep the trigger threshold and timebase in the capture. A different threshold can change a measured pulse count even when the physical setup is unchanged.
 
-#### **3.6.6 Defining Event Detection on a Host** {.page-break}
+### **3.8 Event Detection and Signal Interpretation**
+
+#### **3.8.1 Defining Event Detection on a Host**
 
 For direct acquisition through a compatible input, choose how the application turns waveform changes into events. These are design options for the host, separate from the installed UE0144 firmware.
 
@@ -144,7 +148,7 @@ For direct acquisition through a compatible input, choose how the application tu
 
 Derive settings from measured waveforms on the mounted assembly. Record the threshold, sample rate, trigger window and filter setting along with the event result.
 
-#### **3.6.7 Interpreting Counts and Timing** {.page-break}
+#### **3.8.2 Interpreting Counts and Timing**
 
 The component datasheet defines its trigger-rate test under specified motion conditions. A count from your system also depends on how the electrical waveform is filtered, captured, and classified.
 
@@ -157,7 +161,9 @@ The component datasheet defines its trigger-rate test under specified motion con
 
 When comparing two results, keep the interval and event definition unchanged. If a change in SNS alters the count, report that as a circuit configuration difference before attributing it to motion.
 
-#### **3.6.8 Device Identification on a Shared Bus** {.page-break}
+### **3.9 DDP Identity and Firmware Integration**
+
+#### **3.9.1 Device Identification on a Shared Bus**
 
 The factory UE0144 address is 0x25. The common DDP identity is 0x0105. Other devices may acknowledge other addresses, so use the documented identity check after confirming basic wiring.
 
@@ -170,7 +176,7 @@ The factory UE0144 address is 0x25. The common DDP identity is 0x0105. Other dev
 
 The Arduino example in Section 5 verifies the identity. Record its reported firmware and hardware revisions when diagnosing differences between two boards.
 
-#### **3.6.9 Firmware Measurement Contract** {.page-break}
+#### **3.9.2 Firmware Measurement Contract**
 
 A vibration-reading integration needs the actual command and response format of the installed firmware. The common DDP library identity does not by itself identify the semantics of any signal data.
 
@@ -184,7 +190,7 @@ A vibration-reading integration needs the actual command and response format of 
 
 Verify the contract against the board’s firmware revision before implementing a host decoder. For hardware tests without that information, use the raw SIG waveform and DDP identity as independent observations.
 
-#### **3.6.10 Comparing Direct and Controller Observations** {.page-break}
+#### **3.9.3 Comparing Direct and Controller Observations**
 
 If both paths are used, capture the waveform and the host timestamps from the same stimulus. The two paths may have different time resolution and event qualification.
 
@@ -197,7 +203,9 @@ If both paths are used, capture the waveform and the host timestamps from the sa
 
 Use a held or repeated, repeatable stimulus when comparing paths. A single narrow transition may be visible on the scope but absent from a slower host poll.
 
-#### **3.6.11 Controlled Bench Acceptance** {.page-break}
+### **3.10 Bench Verification**
+
+#### **3.10.1 Controlled Bench Acceptance**
 
 Run the test first with the module free of a moving harness and then with the final fixture. The sequence checks connectivity, raw response, and the reported data as separate items.
 
@@ -211,7 +219,7 @@ Run the test first with the module free of a moving harness and then with the fi
 
 Do not infer a component defect from a single missed event. Compare repeatability within the same mechanical and electrical configuration first.
 
-#### **3.6.12 Support Capture and Handoff** {.page-break}
+#### **3.10.2 Support Capture and Handoff**
 
 Capture enough detail to replay the setup and determine whether a failure is mechanical, electrical, or protocol-related.
 
