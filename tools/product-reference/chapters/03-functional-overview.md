@@ -56,9 +56,21 @@ A bus scan checks for an acknowledgment. The Arduino example in Section 5 reads 
 |---|---:|---|
 | `0x60` or `0x80` | 2 bytes | Raw 12-bit ADC diagnostic value, little-endian |
 | `0x81` | 2 bytes | Byte 0 contains activity, contact state and overflow in bits 0–2. Byte 1 is the transition count from the last completed window. |
-| `0x82` / `0x85` | 4 bytes each | Read configured ADC thresholds / activity timing. |
+| `0x82` | 8 bytes | Read the thresholds and activity timing in one response with `readConfig()`. |
 
-A read of `0x81` does not clear the measurement. Use that status for application activity and the raw ADC response for setup and diagnosis. Chapter 8 identifies the reviewed source revision.
+A read of `0x81` does not clear the measurement. Use that status for application activity and the raw ADC response for setup and diagnosis.
+
+The following sequence follows the DevLab_HX0805C2 Arduino library v1.0.0.
+
+| API | Selector | Transaction |
+| --- | --- | --- |
+| `setConfig()` | `0x83` | Write the selector, wait 2 ms, write the complete eight-byte payload in a second transaction, wait 2 ms, and read one status byte. The library expects `0x00`. |
+| `clearActivity()` | `0x84` | Write the selector and read one status byte. A result of `0x00` confirms that the activity flag, transition count, and overflow flag were cleared. |
+| `saveConfig()` | `0x22` | Save the current configuration to Flash and check for a `0x00` result. |
+
+The read and write payload is `[close_L, close_H, open_L, open_H, debounce_ms, window_10ms, min_transitions, hold_10ms]`. Keep both thresholds within 0–4095, with the open threshold at least 100 counts above the close threshold. The library validates a window of 50–2000 ms and a hold of 10–2550 ms, both in 10 ms increments, a debounce of at most 50 ms, and a minimum transition count of 1–255.
+
+After a successful write, use `readConfig()` to verify the applied thresholds and timing. If verification fails, check the firmware version and confirm that `0x82` returns eight bytes before retrying.
 
 ### **3.5 Indicators**
 
