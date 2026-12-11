@@ -241,3 +241,16 @@ Capture enough detail to replay the setup and determine whether a failure is mec
 | Comparison | Working and failing captures under the same conditions. |
 
 Section 8 lists the component specification and board files. Include the revision associated with every assertion about sensitivity, timing, or supported commands.
+
+### **3.11 Event Detection Across Mounting Conditions**
+
+A mechanical impact can produce several contact transitions, and the mounting surface can extend the resulting vibration. Compare isolated taps with paired taps before choosing the host's event holdoff. Keep the filter setting and mounting orientation fixed during each comparison.
+
+| Test | What to Record | Host Check |
+| --- | --- | --- |
+| One isolated tap | First transition and time of the last transition in the burst | The host should produce one event when the application calls for one event per impact. |
+| Two deliberately spaced taps | Time between burst starts and whether the bursts overlap | Verify that the holdoff allows the closest pair the application must distinguish. |
+| Low-level background vibration | Pulse activity during a quiet observation period | Check whether the installation produces false events. |
+| Same stimulus with a different mount | Burst duration and whether the direct signal is detected over I2C | Repeat the acceptance check for the final mounting surface. |
+
+If a direct pulse appears on the scope but is absent from the DDP log, compare its duration and timing with the controller acquisition and host polling. Where every short pulse must be counted, verify a direct capture path against the shortest pulse of interest.
