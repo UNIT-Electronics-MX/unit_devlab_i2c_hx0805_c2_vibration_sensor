@@ -13,4 +13,4 @@
 
 ### **6.2 Mounting and Cable Clearances**
 
-Rigid attachment couples the assembly's motion to the sensor. Document how the board is mounted when comparing measurements across fixtures. Allow space for J1 cable insertion and for optional connectors on the underside. Use the CAD models for enclosure layout and verify component heights and tolerances on the assembled board.
+Rigid attachment couples motion to the sensor. The fixture and cable routing affect repeatability. J1 requires cable insertion clearance, and the optional connectors occupy space below the board.

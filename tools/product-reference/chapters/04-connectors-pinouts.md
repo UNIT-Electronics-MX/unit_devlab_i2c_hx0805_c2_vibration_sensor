@@ -1,6 +1,6 @@
 ## **4 Connectors and Pinouts**
 
-### **4.1 Released Pinout**
+### **4.1 Board Pinout**
 
 ![UE0144 V2.0.0 English pinout showing the primary and optional connectors, J2 contacts, and solder links.](../assets/board-pinout.png){width=5.4in}
 
@@ -29,4 +29,4 @@ J1 is the primary Qwiic connector. J3 and J4 are optional 4-pin, 1 mm positions 
 | `SNS` | Adds C3 to the output filter when closed |
 | `RST`, `SDA`, `SCL`, `TX`, `RX` | Reset, bus, and serial test access. Consult the topology and schematic for locations. |
 
-Remove power before changing the solder links or fitting optional connectors. The original English and Spanish pinout PDFs are listed in Section 8.
+Solder-link changes and connector installation require the power supply to be disconnected.

@@ -50,7 +50,7 @@ Opening the `I2C` link opens the route from the sensor to PA2. The link is separ
 | DDP device ID | `0x0105` |
 | Arduino DDP device constant | `DevLabDDP::DEVICE_HX0805` |
 
-A bus scan checks for an acknowledgment. The Arduino example in Section 5 reads the identity. In the reviewed 2.0 base firmware, PA2 is configured as ADC_IN2. The controller samples every 5 ms, qualifies open and closed levels with hysteresis, and reports activity from the transition count in a time window.
+A bus scan checks for an acknowledgment. The DDP identity distinguishes the module from other bus devices. In the reviewed 2.0 base firmware, PA2 is configured as ADC_IN2. The controller samples every 5 ms, qualifies open and closed levels with hysteresis, and reports activity from the transition count in a time window.
 
 | Selector | Length | Meaning |
 |---|---:|---|
@@ -87,7 +87,7 @@ Vibration moves the rolling contact inside U2. The schematic routes its electric
 | Conditioned node | Voltage at SIGNAL, available at J2 SIG | How much of each transition is visible after filtering? |
 | Controller | PA2 and the installed firmware | How does this release qualify and report the input? |
 
-The component specification describes a rolling-ball switch. Its response is a sequence of contact changes, and the released module material does not define an acceleration scale.
+The rolling-ball switch reports contact transitions. Acceleration measurements require a separate calibrated sensor.
 
 #### **3.6.1 Open and Closed Contact Circuit**
 
@@ -111,7 +111,7 @@ C1 (100 nF) is always connected between SIGNAL and VCC. Closing SNS adds C3 (1 �
 | SNS closed | 1.1 µF | Short transitions may be attenuated and edges may take longer to settle. |
 | Uncertain bridge state | Confirm continuity with power removed | Do not infer the setting from one waveform alone. |
 
-Record pulse amplitude and duration on the same scope settings for both captures. The contact transitions are mechanical, so use a repeatable stimulus and compare multiple trials.
+Identical oscilloscope settings allow comparison of pulse amplitude and duration in both filter configurations.
 
 #### **3.6.3 The I2C Link and the PA2 Route**
 
@@ -142,7 +142,7 @@ To compare orientations, change one orientation at a time while keeping the othe
 
 #### **3.7.2 Observing the Raw Waveform**
 
-Attach a high-impedance probe to J2 SIG and reference it to J2 GND. Check the supply at the same connector and select an input range suitable for the board rail.
+A high-impedance probe observes J2 SIG relative to J2 GND. The measured rail voltage provides a reference for the waveform.
 
 | Capture | Method | Result to record |
 | --- | --- | --- |
@@ -151,7 +151,7 @@ Attach a high-impedance probe to J2 SIG and reference it to J2 GND. Check the su
 | Repeated stimulus | Repeat several taps with the same setup | Variation between captures. |
 | Whole event | Use a longer timebase after the edge capture | Number and spacing of visible transitions. |
 
-Keep the trigger threshold and timebase in the capture. A different threshold can change a measured pulse count even when the physical setup is unchanged.
+The trigger threshold and timebase affect the apparent number and duration of pulses.
 
 ### **3.8 Event Detection and Signal Interpretation**
 
@@ -170,7 +170,7 @@ Derive settings from measured waveforms on the mounted assembly. Record the thre
 
 #### **3.8.2 Interpreting Counts and Timing**
 
-The component datasheet defines its trigger-rate test under specified motion conditions. A count from your system also depends on how the electrical waveform is filtered, captured, and classified.
+The component datasheet defines its trigger-rate test under specified motion conditions. The observed count also depends on how the electrical waveform is filtered, captured, and classified.
 
 | Reported quantity | Depends on | Interpretation |
 | --- | --- | --- |
@@ -194,7 +194,7 @@ The factory UE0144 address is 0x25. The common DDP identity is 0x0105. Other dev
 | 0x25 responds and DDP identity matches | The host has found the expected interface | Verify the correct firmware command before reading a vibration value. |
 | Identity matches but no vibration is reported | The bus path works but sensing still needs validation | Check SIG, link continuity, and the firmware’s measurement contract. |
 
-The Arduino example in Section 5 verifies the identity. Record its reported firmware and hardware revisions when diagnosing differences between two boards.
+The DDP identity distinguishes the module from other bus devices. Record its reported firmware and hardware revisions when diagnosing differences between two boards.
 
 #### **3.9.2 Firmware Measurement Contract**
 
@@ -208,7 +208,7 @@ A vibration-reading integration needs the actual command and response format of 
 | Timing and units | Determine polling strategy and what comparisons are meaningful. |
 | Error indicators | Allow the host to separate a valid result from a transport failure. |
 
-Verify the contract against the board’s firmware revision before implementing a host decoder. For hardware tests without that information, use the raw SIG waveform and DDP identity as independent observations.
+The firmware revision determines the selector, response length and interpretation of each byte.
 
 #### **3.9.3 Comparing Direct and Controller Observations**
 
@@ -221,13 +221,13 @@ If both paths are used, capture the waveform and the host timestamps from the sa
 | SIG flat and no controller response to movement | Verify supply, mode links, probe location, mounting, and stimulus. |
 | Controller state changes with a flat displayed trace | Review scope triggering, sample rate, and time alignment. |
 
-Use a held or repeated, repeatable stimulus when comparing paths. A single narrow transition may be visible on the scope but absent from a slower host poll.
+A repeatable stimulus allows comparison of the two paths. A short transition can fall between controller samples.
 
 ### **3.10 Bench Verification**
 
 #### **3.10.1 Controlled Bench Acceptance**
 
-Run the test first with the module free of a moving harness and then with the final fixture. The sequence checks connectivity, raw response, and the reported data as separate items.
+Measurements with a stationary harness and again in the final fixture separate cable motion from the intended stimulus.
 
 | Step | Action | Evidence |
 | --- | --- | --- |
@@ -237,11 +237,11 @@ Run the test first with the module free of a moving harness and then with the fi
 | 4 | If a measurement command is documented, capture its result against the same stimulus. | Time-aligned raw and host observations. |
 | 5 | Repeat with the final fixture and cable routing. | Observed differences from the open-bench configuration. |
 
-Do not infer a component defect from a single missed event. Compare repeatability within the same mechanical and electrical configuration first.
+Repeated trials under identical conditions help distinguish intermittent contact activity from changes in mounting.
 
-#### **3.10.2 Support Capture and Handoff**
+#### **3.10.2 Diagnostic Measurements**
 
-Capture enough detail to replay the setup and determine whether a failure is mechanical, electrical, or protocol-related.
+The following measurements distinguish mechanical, electrical and communication effects.
 
 | Record | What to include |
 | --- | --- |
@@ -251,8 +251,6 @@ Capture enough detail to replay the setup and determine whether a failure is mec
 | Host setup | I2C clock, host pins, address, and detected DDP identity. |
 | Firmware behavior | Release, documented selector, returned bytes, and read timestamps. |
 | Comparison | Working and failing captures under the same conditions. |
-
-Section 8 lists the component specification and board files. Include the revision associated with every assertion about sensitivity, timing, or supported commands.
 
 ### **3.11 Event Detection Across Mounting Conditions**
 

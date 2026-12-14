@@ -1,7 +1,5 @@
 ## **2 Ratings**
 
-The electrical characteristics below come from the module schematic, the PY32F003L24D6TR component datasheet, and the reviewed firmware profile. See Chapter 8 for the source references.
-
 ### **2.1 Board Supply and Signal Levels**
 
 | Board parameter | Schematic implementation |
@@ -40,8 +38,8 @@ The supply and temperature limits above apply to the controller. The schematic, 
 
 The sampling interval limits observation of brief pulses. The 2 ms debounce setting is a firmware parameter below the 5 ms sampling interval. The threshold codes and time window are starting values for integration with the final fixture.
 
-### **2.4 Arduino Host Interface and Module Limits**
+### **2.4 Host Interface and Module Limits**
 
-The common DevLab Arduino stack uses `DevLabDDP` for device identity, capabilities, and command encoding, and `DevLab_Interface` for the host transport over Arduino `Wire`. Use the module library when one is provided. Standalone sketches can also issue the same DDP commands through `Wire`. A host clock setting or an address acknowledgment does not qualify the board or identify the firmware. See Chapter 8 for the host libraries and the firmware revision used for the profile.
+The host identifies the module through its DDP Device ID. An address acknowledgment confirms that a device responded on the bus.
 
 The HX-0805-C2 A9 specification describes the rolling-contact element. The complete module supply range, current draw, vibration threshold, calibrated mechanical frequency response, and ambient range require separate qualification. The firmware reports electrical transitions, which do not establish mechanical vibration frequency.

@@ -13,7 +13,7 @@
 
 ### **1.2 Bench Equipment**
 
-Use a compatible I2C host and four-pin Qwiic cable for bus setup, a multimeter for supply and continuity checks, and a high-impedance oscilloscope probe for observing short pulses on `SIG`.
+A four-pin Qwiic cable connects the I2C host. A multimeter measures the supply and a high-impedance oscilloscope probe captures short pulses at SIG.
 
 ### **1.3 Board Topology** {.page-break}
 
